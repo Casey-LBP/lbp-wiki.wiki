@@ -1,28 +1,28 @@
-Kubectl autocomplete
-BASH
+#Kubectl autocomplete
+#BASH
 
 source <(kubectl completion bash) # setup autocomplete in bash into the current shell, bash-completion package should be installed first.
 echo "source <(kubectl completion bash)" >> ~/.bashrc # add autocomplete permanently to your bash shell.
 
-You can also use a shorthand alias for kubectl that also works with completion:
+# You can also use a shorthand alias for kubectl that also works with completion:
 
 alias k=kubectl
 complete -F __start_kubectl k
 
-ZSH
+# ZSH
 
 source <(kubectl completion zsh)  # setup autocomplete in zsh into the current shell
 echo "[[ $commands[kubectl] ]] && source <(kubectl completion zsh)" >> ~/.zshrc # add autocomplete permanently to your zsh shell
-================================================================================
-Kubectl context and configuration
 
-Set which Kubernetes cluster kubectl communicates with and modifies configuration information. See Authenticating Across Clusters with kubeconfig documentation for detailed config file information.
+# Kubectl context and configuration
+
+# Set which Kubernetes cluster kubectl communicates with and modifies configuration information. See Authenticating Across Clusters with #kubeconfig documentation for detailed config file information.
 
 kubectl config view # Show Merged kubeconfig settings.
 
 # use multiple kubeconfig files at the same time and view merged config
 KUBECONFIG=~/.kube/config:~/.kube/kubconfig2 
-================================================================================
+
 kubectl config view
 
 # get the password for the e2e user
@@ -46,10 +46,10 @@ kubectl config set-context gce --user=cluster-admin --namespace=foo \
 
 kubectl config unset users.foo                       # delete user foo
 
-# short alias to set/show context/namespace (only works for bash and bash-compatible shells, current context to be set before using kn to set namespace) 
-alias kx='f() { [ "$1" ] && kubectl config use-context $1 || kubectl config current-context ; } ; f'
-alias kn='f() { [ "$1" ] && kubectl config set-context --current --namespace $1 || kubectl config view --minify | grep namespace | cut -d" " -f6 ; } ; f'
-============================================================================
+# short alias to set/show context/namespace (only works for bash and bash-compatible shells, current context to be set before using kn to set #namespace) 
+`alias kx='f() { [ "" ] && kubectl config use-context  || kubectl config current-context ; } ; f'`
+`alias kn='f() { [ "" ] && kubectl config set-context --current --namespace  || kubectl config view --minify | grep namespace | cut -d" " -f6 ; } ; f'`
+
 
 Kubectl apply
 
