@@ -1,1 +1,2 @@
-### Welcome to the Leading Business Partners Wiki![](https://www.google.com/url?sa=i&url=https%3A%2F%2Fknowlab.in%2Ffuture-technologies-that-gonna-rule-the-planet%2F&psig=AOvVaw2zCLzDJALpufQrtWi_YbDT&ust=1646710407816000&source=images&cd=vfe&ved=0CAsQjRxqFwoTCPjsvM2Is_YCFQAAAAAdAAAAABAE)
+### Welcome to the Leading Business Partners Wiki
+![](https://www.google.com/url?sa=i&url=https%3A%2F%2Fknowlab.in%2Ffuture-technologies-that-gonna-rule-the-planet%2F&psig=AOvVaw2zCLzDJALpufQrtWi_YbDT&ust=1646710407816000&source=images&cd=vfe&ved=0CAsQjRxqFwoTCPjsvM2Is_YCFQAAAAAdAAAAABAE)
