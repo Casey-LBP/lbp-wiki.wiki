@@ -1,57 +1,57 @@
 #Kubectl autocomplete
 #BASH
 
-source <(kubectl completion bash) # setup autocomplete in bash into the current shell, bash-completion package should be installed first.
-echo "source <(kubectl completion bash)" >> ~/.bashrc # add autocomplete permanently to your bash shell.
+`source <(kubectl completion bash) # setup autocomplete in bash into the current shell, bash-completion package should be installed first.`
+`echo "source <(kubectl completion bash)" >> ~/.bashrc # add autocomplete permanently to your bash shell.`
 
 # You can also use a shorthand alias for kubectl that also works with completion:
 
-alias k=kubectl
-complete -F __start_kubectl k
+`alias k=kubectl`
+`complete -F __start_kubectl k`
 
 # ZSH
 
-source <(kubectl completion zsh)  # setup autocomplete in zsh into the current shell
-echo "[[ $commands[kubectl] ]] && source <(kubectl completion zsh)" >> ~/.zshrc # add autocomplete permanently to your zsh shell
+`source <(kubectl completion zsh)  # setup autocomplete in zsh into the current shell`
+`echo "[[ $commands[kubectl] ]] && source <(kubectl completion zsh)" >> ~/.zshrc # add autocomplete permanently to your zsh shell`
 
 # Kubectl context and configuration
 
 # Set which Kubernetes cluster kubectl communicates with and modifies configuration information. See Authenticating Across Clusters with #kubeconfig documentation for detailed config file information.
 
-kubectl config view # Show Merged kubeconfig settings.
+`kubectl config view # Show Merged kubeconfig settings.`
 
 # use multiple kubeconfig files at the same time and view merged config
-KUBECONFIG=~/.kube/config:~/.kube/kubconfig2 
+`KUBECONFIG=~/.kube/config:~/.kube/kubconfig2 `
 
-kubectl config view
+`kubectl config view`
 
 # get the password for the e2e user
-kubectl config view -o jsonpath='{.users[?(@.name == "e2e")].user.password}'
+`kubectl config view -o jsonpath='{.users[?(@.name == "e2e")].user.password}'`
 
-kubectl config view -o jsonpath='{.users[].name}'    # display the first user
-kubectl config view -o jsonpath='{.users[*].name}'   # get a list of users
-kubectl config get-contexts                          # display list of contexts 
-kubectl config current-context                       # display the current-context
-kubectl config use-context my-cluster-name           # set the default context to my-cluster-name
+`kubectl config view -o jsonpath='{.users[].name}'    # display the first user`
+`kubectl config view -o jsonpath='{.users[*].name}'   # get a list of users`
+`kubectl config get-contexts                          # display list of contexts `
+`kubectl config current-context                       # display the current-context`
+`kubectl config use-context my-cluster-name           # set the default context to my-cluster-name`
 
 # add a new user to your kubeconf that supports basic auth
-kubectl config set-credentials kubeuser/foo.kubernetes.com --username=kubeuser --password=kubepassword
+`kubectl config set-credentials kubeuser/foo.kubernetes.com --username=kubeuser --password=kubepassword`
 
 # permanently save the namespace for all subsequent kubectl commands in that context.
-kubectl config set-context --current --namespace=ggckad-s2
+`kubectl config set-context --current --namespace=ggckad-s2`
 
 # set a context utilizing a specific username and namespace.
-kubectl config set-context gce --user=cluster-admin --namespace=foo \
-  && kubectl config use-context gce
+`kubectl config set-context gce --user=cluster-admin --namespace=foo \`
+  `&& kubectl config use-context gce`
 
-kubectl config unset users.foo                       # delete user foo
+`kubectl config unset users.foo                       # delete user foo`
 
 # short alias to set/show context/namespace (only works for bash and bash-compatible shells, current context to be set before using kn to set #namespace) 
-`alias kx='f() { [ "" ] && kubectl config use-context  || kubectl config current-context ; } ; f'`
-`alias kn='f() { [ "" ] && kubectl config set-context --current --namespace  || kubectl config view --minify | grep namespace | cut -d" " -f6 ; } ; f'`
+``alias kx='f() { [ "" ] && kubectl config use-context  || kubectl config current-context ; } ; f'``
+``alias kn='f() { [ "" ] && kubectl config set-context --current --namespace  || kubectl config view --minify | grep namespace | cut -d" " -f6 ; } ; f'``
 
 
-Kubectl apply
+`Kubectl apply`
 
 apply manages applications through files defining Kubernetes resources. It creates and updates resources in a cluster through running kubectl apply. This is the recommended way of managing Kubernetes applications on production. See Kubectl Book.
 ==================================================================================
@@ -60,114 +60,114 @@ Creating objects
 
 Kubernetes manifests can be defined in YAML or JSON. The file extension .yaml, .yml, and .json can be used.
 
-kubectl apply -f ./my-manifest.yaml            # create resource(s)
-kubectl apply -f ./my1.yaml -f ./my2.yaml      # create from multiple files
-kubectl apply -f ./dir                         # create resource(s) in all manifest files in dir
-kubectl apply -f https://git.io/vPieo          # create resource(s) from url
-kubectl create deployment nginx --image=nginx  # start a single instance of nginx
+`kubectl apply -f ./my-manifest.yaml            # create resource(s)`
+`kubectl apply -f ./my1.yaml -f ./my2.yaml      # create from multiple files`
+`kubectl apply -f ./dir                         # create resource(s) in all manifest files in dir`
+`kubectl apply -f https://git.io/vPieo          # create resource(s) from url`
+`kubectl create deployment nginx --image=nginx  # start a single instance of nginx`
 
 # create a Job which prints "Hello World"
-kubectl create job hello --image=busybox -- echo "Hello World" 
+`kubectl create job hello --image=busybox -- echo "Hello World"` 
 
 # create a CronJob that prints "Hello World" every minute
-kubectl create cronjob hello --image=busybox   --schedule="*/1 * * * *" -- echo "Hello World"    
+`kubectl create cronjob hello --image=busybox   --schedule="*/1 * * * *" -- echo "Hello World"    `
 
-kubectl explain pods                           # get the documentation for pod manifests
+`kubectl explain pods                           # get the documentation for pod manifests`
 
 # Create multiple YAML objects from stdin
-cat <<EOF | kubectl apply -f -
-apiVersion: v1
-kind: Pod
-metadata:
-  name: busybox-sleep
-spec:
-  containers:
-  - name: busybox
-    image: busybox
-    args:
-    - sleep
-    - "1000000"
----
-apiVersion: v1
-kind: Pod
-metadata:
-  name: busybox-sleep-less
-spec:
-  containers:
-  - name: busybox
-    image: busybox
-    args:
-    - sleep
-    - "1000"
-EOF
+`cat <<EOF | kubectl apply -f -`
+`apiVersion: v1`
+`kind: Pod`
+`metadata:`
+  `name: busybox-sleep`
+`spec:`
+  `containers:`
+  `- name: busybox`
+    `image: busybox`
+    `args:`
+    `- sleep`
+    `- "1000000"`
+`---`
+`apiVersion: v1`
+`kind: Pod`
+`metadata:`
+  `name: busybox-sleep-less`
+`spec:`
+  `containers:`
+  `- name: busybox`
+    `image: busybox`
+    `args:`
+    `- sleep`
+    `- "1000"`
+`EOF`
 
 # Create a secret with several keys
-cat <<EOF | kubectl apply -f -
-apiVersion: v1
-kind: Secret
-metadata:
-  name: mysecret
-type: Opaque
-data:
-  password: $(echo -n "s33msi4" | base64 -w0)
-  username: $(echo -n "jane" | base64 -w0)
-EOF
+`cat <<EOF | kubectl apply -f -`
+`apiVersion: v1`
+`kind: Secret`
+`metadata:`
+  `name: mysecret`
+`type: Opaque`
+`data:`
+  `password: $(echo -n "s33msi4" | base64 -w0)`
+  `username: $(echo -n "jane" | base64 -w0)`
+`EOF`
 
 Viewing, finding resources
 
 # Get commands with basic output
-kubectl get services                          # List all services in the namespace
-kubectl get pods --all-namespaces             # List all pods in all namespaces
-kubectl get pods -o wide                      # List all pods in the current namespace, with more details
-kubectl get deployment my-dep                 # List a particular deployment
-kubectl get pods                              # List all pods in the namespace
-kubectl get pod my-pod -o yaml                # Get a pod's YAML
+`kubectl get services                          # List all services in the namespace`
+`kubectl get pods --all-namespaces             # List all pods in all namespaces`
+`kubectl get pods -o wide                      # List all pods in the current namespace, with more details`
+`kubectl get deployment my-dep                 # List a particular deployment`
+`kubectl get pods                              # List all pods in the namespace`
+`kubectl get pod my-pod -o yaml                # Get a pod's YAML`
 
 # Describe commands with verbose output
-kubectl describe nodes my-node
-kubectl describe pods my-pod
+`kubectl describe nodes my-node`
+`kubectl describe pods my-pod`
 
 # List Services Sorted by Name
-kubectl get services --sort-by=.metadata.name
+`kubectl get services --sort-by=.metadata.name`
 
 # List pods Sorted by Restart Count
-kubectl get pods --sort-by='.status.containerStatuses[0].restartCount'
+`kubectl get pods --sort-by='.status.containerStatuses[0].restartCount'`
 
 # List PersistentVolumes sorted by capacity
-kubectl get pv --sort-by=.spec.capacity.storage
+`kubectl get pv --sort-by=.spec.capacity.storage`
 
 # Get the version label of all pods with label app=cassandra
-kubectl get pods --selector=app=cassandra -o \
-  jsonpath='{.items[*].metadata.labels.version}'
+`kubectl get pods --selector=app=cassandra -o \`
+  `jsonpath='{.items[*].metadata.labels.version}'`
 
 # Retrieve the value of a key with dots, e.g. 'ca.crt'
-kubectl get configmap myconfig \
-  -o jsonpath='{.data.ca\.crt}'
+`kubectl get configmap myconfig \`
+  `-o jsonpath='{.data.ca\.crt}'`
 
 # Get all worker nodes (use a selector to exclude results that have a label
 # named 'node-role.kubernetes.io/master')
-kubectl get node --selector='!node-role.kubernetes.io/master'
+`kubectl get node --selector='!node-role.kubernetes.io/master'`
 
 # Get all running pods in the namespace
-kubectl get pods --field-selector=status.phase=Running
+`kubectl get pods --field-selector=status.phase=Running`
 
 # Get ExternalIPs of all nodes
-kubectl get nodes -o jsonpath='{.items[*].status.addresses[?(@.type=="ExternalIP")].address}'
+`kubectl get nodes -o jsonpath='{.items[*].status.addresses[?(@.type=="ExternalIP")].address}'`
 
 # List Names of Pods that belong to Particular RC
 # "jq" command useful for transformations that are too complex for jsonpath, it can be found at https://stedolan.github.io/jq/
-sel=${$(kubectl get rc my-rc --output=json | jq -j '.spec.selector | to_entries | .[] | "\(.key)=\(.value),"')%?}
-echo $(kubectl get pods --selector=$sel --output=jsonpath={.items..metadata.name})
+`sel=${$(kubectl get rc my-rc --output=json | jq -j '.spec.selector | to_entries | .[] | "\(.key)=\(.value),"')%?}`
+`echo $(kubectl get pods --selector=$sel --output=jsonpath={.items..metadata.name})`
 
 # Show labels for all pods (or any other Kubernetes object that supports labelling)
-kubectl get pods --show-labels
+`kubectl get pods --show-labels`
 
 # Check which nodes are ready
-JSONPATH='{range .items[*]}{@.metadata.name}:{range @.status.conditions[*]}{@.type}={@.status};{end}{end}' \
- && kubectl get nodes -o jsonpath="$JSONPATH" | grep "Ready=True"
+`JSONPATH='{range .items[*]}{@.metadata.name}:{range @.status.conditions[*]}{@.type}={@.status};{end}{end}' \`
+ `&& kubectl get nodes -o jsonpath="$JSONPATH" | grep "Ready=True"`
 
 # Output decoded secrets without external tools
-kubectl get secret my-secret -o go-template='{{range $k,$v := .data}}{{"### "}}{{$k}}{{"\n"}}{{$v|base64decode}}{{"\n\n"}}{{end}}'
+`kubectl get secret my-secret -o go-template='{{range $k,$v := .data}}{{"### "}}{{$k}}{{"\n"}}{{$v|base64decode}}{{"\n\n"}}{{end}}'`
 
 # List all Secrets currently in use by a pod
 kubectl get pods -o json | jq '.items[].spec.containers[].env[]?.valueFrom.secretKeyRef.name' | grep -v null | sort | uniq
