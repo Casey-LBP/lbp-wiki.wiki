@@ -1,2 +1,2 @@
 ### Welcome to the Leading Business Partners Wiki
-![Tampa](https://content.presspage.com/uploads/2110/1920_gettyimages-1043917898-133920.jpg?10000)
+![](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSB4aIh-PVdNt0GZsof1tMs_UL7cSingr0uLQ&usqp=CAU)
