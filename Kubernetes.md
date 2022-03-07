@@ -1,3 +1,80 @@
+#Aliases<br>
+<br>
+# kubectl pods<br>
+`alias k='kubectl'`<br>
+`alias kg='kubectl get'`<br>
+`alias kgpod='kubectl get pod'`<br>
+`alias kgall=kubectl get --all-namespaces all`<br>
+`alias kdp='kubectl describe pod'`<br>
+# kubectl apply<br>
+`alias kap='kubectl apply'`<br>
+# kubectl delete<br>
+`alias krm='kubectl delete'`<br>
+`alias krmf='kubectl delete -f'`<br>
+# kubectl services<br>
+`alias kgsvc='kubectl get service'`<br>
+# kubectl deployments<br>
+`alias kgdep='kubectl get deployments'`<br>
+# kubectl misc<br>
+`alias kl='kubectl logs'`<br>
+`alias kei='kubectl exec -it'`<br>
+========================================================================================================<br>
+# Port-Forwarding a Pod<br>
+<br>
+# Let’s assume you have a pod running RMQ. To port-forward it:<br>
+<br>
+`function forward_rmq`<br>
+  `kubectl port-forward rmq 15677:15672`<br>
+`end`<br><br>
+===============================================================================================================<br>
+#Displaying Deployed Image<br>
+<br>
+# One of the commands I use the most. Sometimes, you want to know which image is currently deployed in your cluster. Easy!<br>
+<br>
+`function current_image`<br>
+  `set image (kubectl get deployment my-deployment -o=jsonpath='{$.spec.template.spec.containers[:1].image}')`<br>
+ ` printf "$image\n"`<br>
+`end`<br>
+====================================================================================================================<br>
+# Monitoring Pods<br>
+<br>
+`function pod-logs`<br>
+  `set pod_id (kubectl get pods -l app=my-app -o custom-columns=":metadata.name" | grep .)`<br>
+  `kubectl logs -f "$pod_id"`<br>
+`end`<br>
+================================================================================================================<br>
+# Deleting a Pod<br>
+<br><br>
+# Sad, but it happens:<br>
+<br>
+`function delete-my-pod`<br>
+  `set pod_id (kubectl get pods -l app=my-app -o custom-columns=":metadata.name" | grep .)`<br>
+  `kubectl delete pod "$pod_id"`<br>
+`end`<br>
+========================================================================================================================<br>
+# Connecting to Your Favorite Pod<br>
+<br>
+# Let’s face it, you have a favorite pod and you occasionally get its shell and connect to it. <br>
+# However, the pod’s ID will be changed if you’re managing it through a K8s deployment. <br>
+# To avoid having to list all pods (kubectl get pods) and then exec to the desired pod, you can use:<br>
+<br>
+`function exec-my-pod`<br>
+  `set pod_id (kubectl get pods -l app=my-app -o custom-columns=":metadata.name" | grep .)`<br>
+  `kubectl exec -it "$pod_id" bash`<br>
+`end`<br>
+=====================================================================================================================<br>
+# K8s Contexts<br>
+<br>
+# If you’re working with K8s, you probably have multiple contexts that you switch between during your day. <br>
+# Having the following abbreviations will make your life a lot easier:<br>
+<br>
+`alias devkube "kubectl config use-context kube-dev-context`"<br>
+`alias stgkube "kubectl config use-context kube-stg-context`"<br>
+`alias prdkube "kubectl config use-context kube-prd-context"`<br>
+# your other contexts<br>
+=====================================================================================================================<br>
+<br>
+<br>
 #Kubectl autocomplete<br>
 #BASH<br>
 <br>
